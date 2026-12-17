@@ -1,38 +1,56 @@
-# Dependency Injection Examples
+# Spring Dependency Injection Examples
 
-This repository is for an example application built in my [Spring Framework 5 - Beginner to Guru](https://www.udemy.com/testing-spring-boot-beginner-to-guru/?couponCode=GITHUB_REPO) online course
+A compact Spring Boot console app that shows the main ways to inject dependencies in Spring, plus profiles, qualifiers and the full bean lifecycle.
 
-As you work through the course, please feel free to fork this repository to your out GitHub repo. Most links contain links 
-to source code changes. If you encounter a problem you can compare your code to the lesson code. [See this link for help with compares](https://github.com/springframeworkguru/spring5webapp/wiki#getting-an-error-but-cannot-find-what-is-different-from-lesson-source-code)
+![Java](https://img.shields.io/badge/Java-11-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.2.2-6DB33F?logo=springboot&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit-5-25A162?logo=junit5&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-wrapper-C71A36?logo=apachemaven&logoColor=white)
 
-## All Spring Framework Guru Courses
-### Spring Framework 5
-* [Spring Framework 5: Beginner to Guru](https://www.udemy.com/testing-spring-boot-beginner-to-guru/?couponCode=GITHUB_REPO) - Get the most modern and comprehensive course available for the Spring Framework! Join over 8,200 over Guru's in an Slack community exclusive to this course! More than 3,700 students have given this 53 hour course a 5 star review!
-* [Spring Boot Microservices with Spring Cloud Beginner to Guru](https://www.udemy.com/course/spring-boot-microservices-with-spring-cloud-beginner-to-guru/?referralCode=6142D427AE53031FEF38) - Master Microservice Architectures Using Spring Boot 2 and Cloud Based Deployments with Spring Cloud and Docker
-* [Reactive Programming with Spring Framework 5](https://www.udemy.com/reactive-programming-with-spring-framework-5/?couponCode=GITHUB_REPO_SF5B2G) - Keep your skills razor sharp and take a deep dive into Reactive Programming!
-* [Testing Spring Boot: Beginner to Guru](https://www.udemy.com/testing-spring-boot-beginner-to-guru/?couponCode=GITHUB_REPO_SF5B2G) - ** Best Selling Course** Become an expert in testing Java and Spring Applications with JUnit 5, Mockito and much more!
+## Overview
 
-### SQL
-* [SQL Beginner to Guru: MySQL Edition](https://www.udemy.com/sql-beginner-to-guru-mysql-edition/?couponCode=GITHUB_REPO_SF5B2G) - SQL is a fundamental must have skill, which employers are looking for. Learn to master SQL on MySQL, the worlds most popular database!
+I built this learning project (2019 to 2021) while taking the *Spring Framework 5: Beginner to Guru* course by Spring Framework Guru. On startup, the app loads the Spring context, calls each controller, and prints the output of every injection style to the console. You can see the differences side by side.
 
-### DevOps
-* [Apache Maven: Beginner to Guru](https://www.udemy.com/apache-maven-beginner-to-guru/?couponCode=GITHUB_REPO_SF5B2G) - **Best Selling Course** Take the mystery out of Apache Maven. Learn how to use Maven to build your Java and Spring Boot projects!
-* [OpenAPI: Beginner to Guru](https://www.udemy.com/course/openapi-beginner-to-guru/?referralCode=0E7F511C749013CA6AAD) - Master OpenAPI (formerly Swagger) to Create Specifications for Your APIs
-* [Docker for Java Developers](https://www.udemy.com/docker-for-java-developers/?couponCode=GITHUB_REPO_SF5B2G) - Best Selling Course on Udemy! Learn how you can supercharge your development by leveraging Docker. Collaborate with other students in a Slack community exclusive to the course!
-* [Spring Framework DevOps on AWS](https://www.udemy.com/spring-core-devops-on-aws/?couponCode=GITHUB_REPO_SF5B2G) - Learn how to build and deploy Spring applications on Amazon AWS!
-* [Ready for Production with Spring Boot Actuator](https://www.udemy.com/ready-for-production-with-spring-boot-actuator/?couponCode=GITHUB_REPO_SF5B2G) - Learn how to leverage Spring Boot Actuator to monitor your applications running in production.
+## What It Demonstrates
 
-### Web Development with Spring Framework
-* [Angular 4 Java Developers](https://www.udemy.com/angular-4-java-developers/?couponCode=GITHUB_REPO_SF5B2G) - Learn how to use Angular with Spring Boot. Two flaming hot technologies! This is the only course on Udemy where you can learn how to use JHipster to rapidly build your next application! Also, be sure to checkout the Slack community for this course!
-* [Mastering Thymeleaf with Spring Boot](https://www.udemy.com/mastering-thymeleaf-with-spring/?couponCode=GITHUB_REPO_SF5B2G) - Once you learn Thymeleaf, you'll never want to go back to using JSPs for web development!
+| Concept | Where |
+|---|---|
+| `@Primary` bean selection | `MyController` + `PrimaryGreetingService` |
+| Constructor injection with `@Qualifier` | `ConstructorInjectedController` |
+| Setter injection | `SetterInjectedController` |
+| Field (property) injection | `PropertyInjectorController` |
+| Profile-based beans (`EN` / `ES` / `default`) | `I18nController`, `I18nEnglishGreetingService`, `I18nSpanishGreetingService` |
+| Bean lifecycle callbacks: `*Aware` interfaces, `InitializingBean`, `DisposableBean`, `@PostConstruct`, `@PreDestroy` | `LifeCycleDemoBean` |
+| Custom `BeanPostProcessor` hooks | `CustomBeanPostProcessor` |
+| Plain unit tests without a Spring context | `src/test/.../controllers/*Test.java` |
 
-### Spring Framework 4
-* [Spring Core](https://www.udemy.com/spring-core/) - Learn the core of Spring Framework 4!
-* [Spring Core Advanced](https://www.udemy.com/spring-core-advanced-beyond-the-basics/?couponCode=GITHUB_REPO_SF5B2G) - Go beyond the basics! Learn about Aspect Oriented Programming, Spring Security, using Spring Events, JMS and more!
+## Tech Stack
 
-## Connect with Spring Framework Guru
-* Spring Framework Guru [Blog](https://springframework.guru/)
-* Subscribe to Spring Framework Guru on [YouTube](https://www.youtube.com/channel/UCrXb8NaMPQCQkT8yMP_hSkw)
-* Like Spring Framework Guru on [Facebook](https://www.facebook.com/springframeworkguru/)
-* Follow Spring Framework Guru on [Twitter](https://twitter.com/spring_guru)
-* Connect with John Thompson on [LinkedIn](http://www.linkedin.com/in/springguru)
+| Area | Technology |
+|---|---|
+| Language | Java 11 |
+| Framework | Spring Boot 2.2.2 (`spring-boot-starter`) |
+| Testing | JUnit 5, Spring Boot Test |
+| Build | Maven (wrapper included) |
+
+## Project Structure
+
+```
+src/main/java/guru/springframework/sfgdi/
+├── SfgDiApplication.java     # Boots the context and prints each demo
+├── controllers/              # One controller per injection style
+└── services/                 # GreetingService implementations, lifecycle bean, post-processor
+```
+
+## Getting Started
+
+```bash
+./mvnw spring-boot:run        # runs with the ES profile (see application.properties)
+./mvnw test                   # unit tests for the injection styles
+```
+
+To switch the greeting language, change `spring.profiles.active` in `src/main/resources/application.properties` to `EN`, or remove the line to use the `default` profile.
+
+---
+
+Built by [Pankaj Tiwari](https://github.com/accessallow) · [Portfolio](https://accessallow.github.io)
